@@ -1,11 +1,13 @@
 ﻿using Fastighetsskotsel.Api.Data;
 using Fastighetsskotsel.Api.Dtos;
 using Fastighetsskotsel.Api.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Fastighetsskotsel.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class FaultReportsController : ControllerBase
