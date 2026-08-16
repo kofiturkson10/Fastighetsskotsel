@@ -1,6 +1,39 @@
-@Fastighetsskotsel.Api_HostAddress = http://localhost:5294
 
-GET {{Fastighetsskotsel.Api_HostAddress}}/weatherforecast/
+@host = https://localhost:7145
+
+
+### 1. Skapa en felanmälan
+POST {{host}}/api/faultreports
+Content-Type: application/json
+
+{
+  "title": "Läckande kran",
+  "description": "Kranen i köket droppar konstant.",
+  "location": "Storgatan 1, lgh 1201"
+}
+
+
+### 2. Hämta alla felanmälningar
+GET {{host}}/api/faultreports
 Accept: application/json
 
-###
+
+### 3. Hämta en felanmälan (byt ut id vid behov)
+GET {{host}}/api/faultreports/2
+Accept: application/json
+
+
+### 4. Uppdatera en felanmälan
+PUT {{host}}/api/faultreports/2
+Content-Type: application/json
+
+{
+  "title": "Läckande kran",
+  "description": "Kranen droppar fortfarande, felsökning påbörjad.",
+  "location": "Storgatan 1, lgh 1201",
+  "status": "InProgress"
+}
+
+
+### 5. Radera en felanmälningan
+DELETE {{host}}/api/faultreports/2
